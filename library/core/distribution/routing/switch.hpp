@@ -61,7 +61,7 @@ public:
 
     ISink *getReceiver(int i)
     {
-        if (i >= inReceivers.size())
+        if (i >= inReceivers.size() || i < 0)
         {
             Log::error("SWITCH", "Switch.getReceiver(%d) out of bounds (%d)", i, inReceivers.size());
             return nullptr;
@@ -72,7 +72,7 @@ public:
 
     void setReceiver(int receiverIndex)
     {
-        if (receiverIndex >= inReceivers.size())
+        if (receiverIndex >= inReceivers.size() || receiverIndex < 0)
         {
             Log::error("SWITCH", "Switch.setReceiver(%d) out of bounds (%d)", receiverIndex, inReceivers.size());
         }
@@ -91,12 +91,12 @@ public:
 
     bool ready() override
     {
+        checkSwitchFunc();
         return dirty;
     }
 
     const Buffer process() override
-    {
-        checkSwitchFunc();
+    { 
         dirty = false;
         return buffer;
     }

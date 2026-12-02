@@ -34,6 +34,19 @@ public:
         bool sync;
     } Slice;
 
+    Slicer(const std::vector<int> lengths, bool sync = false)
+    {
+        std::vector<Slice> slices;
+        int start = 0;
+        for (int length : lengths)
+        {
+            slices.push_back({start, length, sync});
+            start += length;
+        }
+
+        *this = Slicer(slices);
+    }
+
     Slicer(const std::vector<Slice> slices)
     {
         this->slices = slices;
@@ -46,7 +59,7 @@ public:
         buffer = (uint8_t *)malloc(bufferSize);
         if (!buffer)
         {
-            Log::error("SLICER", "Unable to allocate buffer for slicer.");
+            Log::error("SLICER", "Unable to allocate buffer for slicer. Requested size: %d", bufferSize);
         }
 
         for (Slice slice : slices)
