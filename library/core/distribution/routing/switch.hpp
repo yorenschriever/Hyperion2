@@ -27,7 +27,7 @@ class Switch : public ISource
         bool ready() override
         {
             lastSignal = Utils::millis();
-            return !parent->dirty;
+            return active && !parent->dirty;
         }
 
         void process(const Buffer& inputBuffer) override
@@ -39,7 +39,7 @@ class Switch : public ISource
         }
 
     private:
-        bool active;
+        bool active = false;
         Switch *parent;
         unsigned long lastSignal = 0;
 
