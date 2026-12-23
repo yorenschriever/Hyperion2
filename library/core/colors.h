@@ -41,6 +41,7 @@ class RGBA;
 class RGBAmber;
 class RGBWAmber;
 class RGBWAmberUV;
+class RGBWAmberUVDim;
 class Miniwash7;
 class Derby;
 class Strobe;
@@ -809,6 +810,68 @@ public:
     }
 
     uint8_t R = 0, G = 0, B = 0, W = 0, A = 0, U = 0;
+};
+
+class RGBWAmberUVDim : Color
+{
+public:
+    RGBWAmberUVDim()
+    {
+        this->R = 0;
+        this->G = 0;
+        this->B = 0;
+        this->W = 0;
+        this->A = 0;
+        this->U = 0;
+        this->Dim = 255;
+
+    }
+
+    RGBWAmberUVDim(uint8_t R, uint8_t G, uint8_t B, uint8_t W, uint8_t A, uint8_t U, uint8_t Dim)
+    {
+        this->R = R;
+        this->G = G;
+        this->B = B;
+        this->W = W;
+        this->A = A;
+        this->U = U;
+        this->Dim = Dim;
+    }
+
+    RGBWAmberUVDim(RGBA col, uint8_t U=0, uint8_t Dim=255)
+    {
+        RGBWAmber col2 = col;
+        this->R = col2.R;
+        this->G = col2.G;
+        this->B = col2.B;
+        this->W = col2.W;
+        this->A = col2.A;
+        this->U = U;
+        this->Dim = Dim;
+    }
+
+    inline void ApplyLut(LUT *lut)
+    {
+        R = lut->luts[0 % lut->Dimension][R];
+        G = lut->luts[1 % lut->Dimension][G];
+        B = lut->luts[2 % lut->Dimension][B];
+        W = lut->luts[3 % lut->Dimension][W];
+        A = lut->luts[4 % lut->Dimension][A];
+        U = lut->luts[5 % lut->Dimension][U];
+        Dim = lut->luts[6 % lut->Dimension][Dim];
+    }
+
+    inline void dim(uint8_t value)
+    {
+        R = (R * value) >> 8;
+        G = (G * value) >> 8;
+        B = (B * value) >> 8;
+        W = (W * value) >> 8;
+        A = (A * value) >> 8;
+        U = (U * value) >> 8;
+    }
+
+    uint8_t R = 0, G = 0, B = 0, W = 0, A = 0, U = 0, Dim = 255;
 };
 
 class MovingHead : Color

@@ -6,25 +6,24 @@
 //get a better white balance.
 //This color correction luts follows the color order of the output. I.e.: If You use GRB as output color,
 //then color1 will be G. 
+template <int DIMENSION=3>
 class ColorCorrectionLUT  : public LUT
 {
     public:
-        ColorCorrectionLUT(float gammaCorrection, int maxValue, uint8_t Color1, uint8_t Color2, uint8_t Color3) 
+        template <typename... Colors>
+        ColorCorrectionLUT(float gammaCorrection, int maxValue, Colors... colors)
         {
-            Dimension = 3;
+            static_assert(sizeof...(Colors) == DIMENSION, "Number of color arguments must match DIMENSION");
+            const uint8_t colorValues[DIMENSION] = { static_cast<uint8_t>(colors)... };
+            this->Dimension = DIMENSION;
             luts = new uint16_t*[Dimension];
-            for (int i=0; i<256; i++){
-                lut1[i] = pow((float)i*Color1 / 255. / 255., gammaCorrection) * maxValue;
-                lut2[i] = pow((float)i*Color2 / 255. / 255., gammaCorrection) * maxValue;
-                lut3[i] = pow((float)i*Color3 / 255. / 255., gammaCorrection) * maxValue;
+            for (int color = 0; color < Dimension; color++) {
+                luts[color] = lut[color];
+                for (int i = 0; i < 256; i++) {
+                    lut[color][i] = pow((float)i * colorValues[color] / 255. / 255., gammaCorrection) * maxValue;
+                }
             }
-            
-            luts[0] = lut1;
-            luts[1] = lut2;
-            luts[2] = lut3;
         }
     private:
-        uint16_t lut1[256];
-        uint16_t lut2[256];
-        uint16_t lut3[256];
+        uint16_t lut[DIMENSION][256];
 };
