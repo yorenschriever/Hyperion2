@@ -222,7 +222,7 @@ namespace MonochromePatterns
             }
 
             for (int index = 0; index < width; index++)
-                pixels[index] = 255 * fader.getValue(perm.at[index] * 10);
+                pixels[index] = 255 * fader.getValue(perm.at[index] * 100 / width);
         }
     };
 
