@@ -70,7 +70,8 @@ void distributeAndMonitor(
     Distribution slaves,
     LUT *lut = nullptr,
     float monitorDotSize=0.01,
-    NeoPixels::Timing timing = NeoPixels::Kpbs800
+    NeoPixels::Timing timing = NeoPixels::Kpbs800,
+    const char *monitorName=nullptr
     )
 {
     auto slices = createSlices<T_INPUT_COLOR>(input->length(), slaves);
@@ -80,6 +81,6 @@ void distributeAndMonitor(
     hyp->createChain(
         splitInput->getSlice(slices.size()-1),
         new ColorConverter<T_INPUT_COLOR, RGB>(),
-        new MonitorOutput(&hyp->webServer, pixelMap, nullptr,  60, monitorDotSize)
+        new MonitorOutput(&hyp->webServer, pixelMap, monitorName,  60, monitorDotSize)
     );
 }

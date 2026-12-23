@@ -4,7 +4,7 @@
 #include <cfloat>
 #include <memory>
 
-PixelMapPtr circleMap(int amount, float radius, float center_x=0, float center_y=0)
+PixelMapPtr circleMap(int amount, float radius=1, float center_x=0, float center_y=0)
 {
     PixelMap map;
     for (int i=0; i<amount; i++)
